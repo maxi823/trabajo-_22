@@ -1,0 +1,405 @@
+/* ==================================== */
+/* 1. ESTILOS GLOBALES         */
+/* ==================================== */
+
+:root {
+    --primary-color: #3498db;     /* Azul principal */
+    --sidebar-color: #1e2b4f;     /* Azul oscuro para la barra lateral */
+    --bg-light-gray: #f0f2f5;     /* Fondo de la página */
+    --text-dark: #333333;         /* Texto principal */
+    --text-light: #ecf0f1;        /* Texto en fondo oscuro */
+    --card-bg: #ffffff;           /* Fondo de las tarjetas */
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    background-color: var(--bg-light-gray);
+    color: var(--text-dark);
+}
+
+/* ==================================== */
+/* 2. ESTRUCTURA             */
+/* ==================================== */
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    padding: 80px 40px 40px 40px; /* Margen para la barra superior y el contenido */
+    margin-left: 250px; /* Margen para la barra lateral */
+}
+
+/* ==================================== */
+/* 3. BARRA LATERAL            */
+/* ==================================== */
+
+.sidebar {
+    background-color: var(--sidebar-color);
+    width: 250px;
+    padding-top: 20px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar a {
+    color: var(--text-light);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    padding: 18px 25px;
+    transition: background-color 0.3s ease;
+}
+
+.sidebar a:hover {
+    background-color: #2c3e50;
+}
+
+.sidebar a.active {
+    background-color: var(--primary-color);
+}
+
+.sidebar-icon {
+    margin-right: 15px;
+    font-size: 1.2rem;
+}
+
+/* ==================================== */
+/* 4. BARRA SUPERIOR         */
+/* ==================================== */
+
+.topbar {
+    background-color: var(--card-bg);
+    padding: 15px 40px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 250px;
+    right: 0;
+    z-index: 100;
+}
+
+.topbar a {
+    color: var(--text-dark);
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 500;
+}
+
+/* ==================================== */
+/* 5. CONTENIDO              */
+/* ==================================== */
+
+h1.page-title {
+    color: var(--text-dark);
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-title {
+    color: #555555;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.card-number {
+    color: var(--text-dark);
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-top: 0;
+}
+/* ==================================== */
+/* 5. CONTENIDO (AJUSTADO)  */
+/* ==================================== */
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 20px; /* Reducimos el padding para que la tarjeta sea más compacta */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-title {
+    color: #555555;
+    font-size: 0.9rem; /* Tamaño de fuente ligeramente más pequeño */
+    font-weight: 500;
+    margin-bottom: 5px; /* Reducimos el margen inferior */
+    text-transform: uppercase;
+}
+
+.card-number {
+    color: var(--text-dark);
+    font-size: 2rem; /* Tamaño de fuente ajustado para caber mejor */
+    font-weight: 700;
+    margin-top: 0;
+}
+
+/* Y ajustamos el ícono para que sea más pequeño */
+.card-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    width: 50px;
+    height: 50px;
+}
+/* Colores y estilos de íconos para cada nueva tarjeta */
+.card-automotriz .card-icon {
+    background-color: #2ecc71; /* Verde */
+}
+
+.card-ferreteria .card-icon {
+    background-color: #f39c12; /* Naranja */
+}
+
+.card-electronica .card-icon {
+    background-color: #3498db; /* Azul */
+}
+/* Estilos para el contenedor principal, centra la caja de login */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f2f5;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Estilos de la caja principal del login */
+.login-box {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.login-title {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+/* Estilos de los campos de entrada */
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 500;
+}
+
+.input-field {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    box-sizing: border-box; /* Para que el padding no afecte el ancho total */
+    transition: border-color 0.3s;
+}
+
+.input-field:focus {
+    border-color: #3498db;
+    outline: none;
+}
+
+/* Estilos del botón de entrar */
+.login-button {
+    width: 100%;
+    padding: 15px;
+    background-color: #3498db;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    margin-top: 10px;
+}
+
+.login-button:hover {
+    background-color: #2980b9;
+}
+
+.login-button:active {
+    transform: translateY(1px);
+}
+
+/* Estilos del enlace de registro */
+.login-link {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #777;
+}
+
+.login-link a {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 500;
+}
+/* Estilos para el nuevo encabezado */
+.header-content {
+    margin-bottom: 30px;
+}
+
+.main-heading {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0;
+}
+
+.sub-heading {
+    font-size: 1.1rem;
+    color: #7f8c8d;
+    margin-top: 8px;
+}
+/* Estilos para una nueva sección de contenido */
+.content-section {
+    margin-top: 40px;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+.chart-box {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+.sidebar {
+    background-color: var(--sidebar-color);
+    width: 250px;
+    padding-top: 20px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    box-shadow: 2px 0 15px rgba(0, 0, 0, 0.2); /* Sombra más pronunciada */
+}
+/* Estructura del Dashboard */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Estilos de la barra lateral */
+.sidebar {
+    background-color: #1e2b4f;
+    color: white;
+    width: 250px;
+    padding-top: 20px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 25px;
+    display: block;
+}
+
+/* Estilos del contenido principal */
+.main-content {
+    flex: 1;
+    margin-left: 250px; /* Esto empuja el contenido para que no se superponga */
+    padding: 40px;
+    background-color: #f0f2f5;
+}
+
+/* Contenedor de las tarjetas */
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+/* Estilos para las tarjetas y el efecto de pasar el ratón */
+.card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    cursor: pointer;
+    text-align: center;
+}
+
+/* El efecto al pasar el ratón: se agranda y la sombra cambia */
+.card:hover {
+    transform: scale(1.05); /* Esto agranda la tarjeta un 5% */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+
+
+.card-label {
+    font-size: 1rem;
+    color: #777;
+    margin: 0;
+}
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    margin: 5px 0 0 0;
+}
+/* Styles for the logo container */
+.sidebar-logo {
+    text-align: center;
+    padding: 20px 0;
+    margin-bottom: 20px;
+}
+
+/* Styles for the logo text */
+.sidebar-logo h1 {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+}
